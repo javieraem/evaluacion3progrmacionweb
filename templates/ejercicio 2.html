@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+    <link rel="stylesheet" href="/static/css/estilosIndex.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Formulario de Nombres</h2>
+
+    <form action="/ejercicio2" method="post">
+
+        <label for="nombre1">Nombre 1:</label>
+        <input type="text" id="nombre1" name="nombre1" required>
+
+        <label for="nombre2">Nombre 2:</label>
+        <input type="text" id="nombre2" name="nombre2" required>
+
+        <label for="nombre3">Nombre 3:</label>
+        <input type="text" id="nombre3" name="nombre3" required>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if nombre_mas_largo %}
+        <p style="margin-top: 15px;">
+            El nombre con mayor cantidad de caracteres es:
+            <strong>{{ nombre_mas_largo }}</strong>
+        </p>
+        <p>Tiene <strong>{{ cantidad_caracteres }}</strong> caracteres.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
